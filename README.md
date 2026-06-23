@@ -26,7 +26,52 @@ Apex Real Estate Platform is a complete property management system built with Fa
 
 # Setup Guide
 
-## Prerequisites
+## 1. Clone the Repository
+
+First, clone the repository from GitHub:
+
+```bash
+git clone https://github.com/Hardik3114169/Estate_App.git
+cd Estate_App
+```
+
+---
+
+## 2. Docker Setup (Easiest)
+
+You can run the entire platform (PostgreSQL database, FastAPI backend, and React frontend) using Docker and Docker Compose.
+
+### Prerequisites
+* [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
+
+### Steps
+
+1. **Build and start the containers** in detached mode:
+   ```bash
+   docker compose up --build -d
+   ```
+
+2. **Seed the database** with demo data (required to create the demo accounts and properties):
+   ```bash
+   docker exec estate_app python seed_demo_data.py
+   ```
+
+3. **Access the application**:
+   * Open your browser and go to: `http://localhost:8000`
+   * This single port serves both the React frontend and the FastAPI backend APIs.
+
+4. **Stop the application**:
+   ```bash
+   docker compose down
+   ```
+
+---
+
+## 3. Local Manual Setup (Alternative)
+
+If you prefer to run the backend and frontend services separately on your local machine:
+
+### Prerequisites
 
 Make sure the following are installed:
 
@@ -42,7 +87,7 @@ real_state
 
 ---
 
-## Backend Setup
+### Backend Setup
 
 Go to the backend folder:
 
@@ -58,19 +103,19 @@ python -m venv .venv
 
 Activate the virtual environment:
 
-### Windows (PowerShell)
+#### Windows (PowerShell)
 
 ```bash
 & .venv\Scripts\Activate.ps1
 ```
 
-### Windows (CMD)
+#### Windows (CMD)
 
 ```bash
 cmd.exe /c ".venv\Scripts\activate.bat"
 ```
 
-### macOS / Linux
+#### macOS / Linux
 
 ```bash
 source .venv/bin/activate
@@ -98,7 +143,7 @@ Replace `<username>` and `<password>` with your PostgreSQL credentials.
 
 ---
 
-## Add Demo Data
+### Add Demo Data
 
 To populate the database with sample data:
 
@@ -108,7 +153,7 @@ python backend/seed_demo_data.py
 
 ---
 
-## Frontend Setup
+### Frontend Setup
 
 Move to the frontend folder:
 
@@ -121,6 +166,7 @@ Install dependencies:
 ```bash
 npm install
 ```
+
 
 ---
 

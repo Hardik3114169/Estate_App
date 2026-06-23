@@ -113,4 +113,23 @@ app.include_router(payment.router)
 app.include_router(incentive.router)
 app.include_router(loan.router)
 app.include_router(note.router)
-app.include_router(task.router)
+app.include_router(task.router)
+
+# Mount frontend static files and catch-all route for Single Page Application (SPA)
+import os
+from fastapi.responses import FileResponse
+
+if os.path.exists("static"):
+    app.mount("/assets", StaticFiles(directory="static/assets"), name="static_assets")
+    
+    @app.get("/{catchall:path}")
+    async def serve_spa(catchall: str):
+        # Ignore paths that are intended for API endpoints or uploads
+        if catchall.startswith(("docs", "redoc", "openapi.json", "uploads", "auth", "properties", "inquiries", "dashboard", "visits", "favorites", "notifications", "analytics", "agency", "agent", "admin", "documents", "leads", "attendance", "targets", "payments", "incentives", "loans", "notes", "tasks")):
+            return {"detail": "Not Found"}
+        # If the file exists in the static directory, serve it
+        file_path = os.path.join("static", catchall)
+        if os.path.isfile(file_path):
+            return FileResponse(file_path)
+        # Fallback to index.html for React Router routing
+        return FileResponse(os.path.join("static", "index.html"))

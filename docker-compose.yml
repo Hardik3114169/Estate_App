@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  # Database Service
+  db:
+    image: postgres:15-alpine
+    container_name: estate_db
+    restart: always
+    environment:
+      POSTGRES_DB: real_state
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password123
+    ports:
+      - "5432:5432" # Exposed so local scripts can connect easily
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # Unified Application Service (Frontend + Backend in a single container)
+  app:
+    image: hardik3114/estate-app:latest
+    container_name: estate_app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - "8000:8000" # Serves both the React website and the FastAPI backend APIs on a single port
+    environment:
+      - DATABASE_URL=postgresql://postgres:password123@db:5432/real_state
+    depends_on:
+      - db
+
+volumes:
+  pgdata:
