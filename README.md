@@ -39,7 +39,7 @@ cd Estate_App
 
 ## 2. Docker Setup (Easiest)
 
-You can run the entire platform (PostgreSQL database, FastAPI backend, and React frontend) using Docker and Docker Compose.
+You can run the entire platform (PostgreSQL database, FastAPI backend, and React frontend) using Docker and Docker Compose. The pre-built image is hosted publicly on Docker Hub at [hardik3114/estate-app](https://hub.docker.com/r/hardik3114/estate-app).
 
 ### Prerequisites
 * [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
